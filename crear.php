@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $precio = $_POST['precio'] ?? 0;
     $stock  = $_POST['stock'] ?? 0;
 
-    if ($nombre !== '') {
+    if ($nombre !== '' && is_numeric($precio) && is_numeric($stock)) {
         $stmt = $pdo->prepare("INSERT INTO productos (nombre, precio, stock) VALUES (:nombre, :precio, :stock)");
         $stmt->execute([
             ':nombre' => $nombre,
