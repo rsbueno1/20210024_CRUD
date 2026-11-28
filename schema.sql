@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS crud_gitflow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE crud_gitflow;
+
+CREATE TABLE productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
